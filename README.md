@@ -11,7 +11,7 @@
 <a href="https://github.com/Lacidobo/citylife-crm-vizsgaremek/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Lacidobo/citylife-crm-vizsgaremek/actions/workflows/ci.yml/badge.svg"></a>
 <a href="https://github.com/Lacidobo/citylife-crm-vizsgaremek/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Lacidobo/citylife-crm-vizsgaremek?color=d9a856&label=release"></a>
 <img alt="Tesztek" src="https://img.shields.io/badge/tesztek-1068%20sikeres-2ea44f">
-<a href="LICENSE"><img alt="Licenc" src="https://img.shields.io/badge/licenc-MIT-blue"></a>
+<a href="LICENSE"><img alt="Licenc" src="https://img.shields.io/badge/licenc-minden%20jog%20fenntartva-red"></a>
 <img alt="Vizsgaremek" src="https://img.shields.io/badge/vizsgaremek-2026-d9a856">
 </p>
 
@@ -437,7 +437,9 @@ Hibajelentést és javaslatot [issue](https://github.com/Lacidobo/citylife-crm-v
 formájában lehet küldeni; a fejlesztési szabályok a [CONTRIBUTING.md](CONTRIBUTING.md)-ben vannak,
 a biztonsági hibák bejelentése a [SECURITY.md](SECURITY.md) szerint történik.
 
-A forráskód [MIT licenc](LICENSE) alatt érhető el. A „City Life” név és logó a tulajdonosáé.
+**Minden jog fenntartva.** A forráskód nyilvánosan megtekinthető, de a szerző írásos engedélye nélkül
+nem másolható, nem módosítható és nem használható fel. Részletek: [LICENSE](LICENSE). A „City Life” név
+és logó a tulajdonosáé.
 
 <div align="center">
 <sub>Készült szoftverfejlesztő és -tesztelő vizsgaremekként · 2026</sub>

@@ -1,6 +1,6 @@
 # Közreműködési útmutató
 
-Köszönöm, hogy segítenél! A projekt vizsgaremek, de a hibajelentéseket és javaslatokat szívesen fogadom.
+Köszönöm, hogy segítenél! A projekt vizsgaremek, **minden jog fenntartva** (lásd [LICENSE](LICENSE)). Hibajelentést és javaslatot issue-ban szívesen fogadok; kódot csak a szerző engedélyével lehet beküldeni, és a beküldött kód jogai a szerzőre szállnak.
 
 ## Fejlesztői környezet
 
