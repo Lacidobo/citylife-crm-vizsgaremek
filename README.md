@@ -44,14 +44,6 @@
 > ingatlaniroda-szoftver újraírása. A repóban szereplő **összes név, cím, telefonszám és e-mail-cím
 > kitalált**, valódi ügyféladat nincs benne.
 
-|                  |                                |
-| ---------------- | ------------------------------ |
-| 👤 **Vizsgázó**  | _kitöltendő_                   |
-| 🎓 **Képzés**    | Szoftverfejlesztő és -tesztelő |
-| 🏫 **Intézmény** | _kitöltendő_                   |
-| 🧑‍🏫 **Konzulens** | _kitöltendő_                   |
-| 📅 **Év**        | 2026                           |
-
 ## 📑 Tartalom
 
 - [Miért készült?](#-miért-készült)
