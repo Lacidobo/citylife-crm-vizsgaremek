@@ -1,0 +1,120 @@
+/* Telefonos és érintőképernyős finomítások (a régi felület mobilos szabályai nyomán):
+   teljes képernyős ablakok a biztonságos sávokkal, nagyobb érintési felületek, fekvő telefonon
+   tömörebb fejlécek. Utolsóként töltődik be, hogy felülírja az asztali alapokat. */
+
+@media (max-width: 620px) {
+  .dialog[open] {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+  .dialog-head {
+    padding: max(12px, env(safe-area-inset-top)) 14px 12px;
+  }
+  .dialog-head h2 {
+    font-size: 19px;
+  }
+  .dialog-body {
+    flex: 1;
+    max-height: none;
+    padding: 14px;
+  }
+  .dialog-foot {
+    flex-wrap: wrap;
+    padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+  }
+  .dialog-foot > .btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .dialog-foot > .grow {
+    flex-basis: 100%;
+  }
+  .page-head .row-wrap > .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Érintőképernyő: legalább 44 px-es célterület, és 16 px-es mezők, hogy az iOS ne nagyítson rá. */
+@media (max-width: 900px) and (pointer: coarse) {
+  .btn,
+  .input,
+  .select {
+    min-height: 44px;
+  }
+  .btn-sm {
+    min-height: 38px;
+  }
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+  }
+  .check {
+    min-height: 40px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .dialog-head {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: 8px;
+  }
+  .dialog-foot {
+    padding-top: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Általános mobil táblázat → kártyák: a cellák `data-label` attribútuma adja a címkét. */
+@media (max-width: 760px) {
+  .table-wrap .table.table-stack {
+    min-width: 0;
+  }
+  .table-stack thead {
+    display: none;
+  }
+  .table-stack,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack td {
+    display: block;
+    width: 100%;
+  }
+  .table-stack tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .table-stack td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 0;
+    border: 0;
+    text-align: right;
+  }
+  .table-stack td::before {
+    content: attr(data-label);
+    color: var(--ink-muted);
+    font-size: 13px;
+    text-align: left;
+  }
+  .table-stack td.truncate {
+    white-space: normal;
+  }
+
+  .segmented-wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

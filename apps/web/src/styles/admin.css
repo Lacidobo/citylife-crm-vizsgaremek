@@ -1,0 +1,319 @@
+/* Adminisztráció: munkatársak, funkciókapcsolók, rendszerbeállítások, aliasok, napló */
+
+.admin-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-table tr[data-inactive] td {
+  color: var(--ink-muted);
+}
+.admin-rights {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.admin-setting .section-head {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.admin-setting .section-head h2 {
+  margin: 0;
+}
+.admin-setting .section-head p {
+  margin: 2px 0 0;
+}
+.admin-setting-actions {
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-system {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.feature-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--canvas);
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.feature-card[data-enabled="true"] {
+  border-color: var(--gold-400);
+  background: var(--gold-50);
+}
+.feature-card p {
+  margin: 2px 0 0;
+}
+.feature-card fieldset:disabled {
+  opacity: 0.55;
+}
+.user-picks {
+  display: grid;
+  gap: 2px 12px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+/* Kapcsoló (a natív jelölőnégyzet akadálymentes marad, csak a megjelenése más) */
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 26px;
+  cursor: pointer;
+}
+.switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.switch span {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background 0.15s ease;
+}
+.switch span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease;
+}
+.switch input:checked + span {
+  background: var(--gold-500);
+}
+.switch input:checked + span::after {
+  transform: translateX(20px);
+}
+.switch input:focus-visible + span {
+  box-shadow: var(--ring);
+}
+
+.alias-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.alias-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.admin-log li + li {
+  border-top: 1px solid var(--line);
+}
+.admin-log-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.admin-log-row:hover {
+  background: var(--canvas);
+}
+.admin-log-row .grow {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.admin-log-details {
+  padding: 0 16px 14px;
+}
+.admin-log-details pre {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  max-height: 260px;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.diff-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+@media (max-width: 760px) {
+  .table-wrap .table.admin-table {
+    min-width: 0;
+  }
+  .admin-table thead {
+    display: none;
+  }
+  .admin-table,
+  .admin-table tbody,
+  .admin-table tr,
+  .admin-table td {
+    display: block;
+    width: 100%;
+  }
+  .admin-table tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .admin-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+    border: 0;
+    text-align: right;
+  }
+  .admin-table td::before {
+    content: attr(data-label);
+    color: var(--ink-muted);
+    font-size: 13px;
+    text-align: left;
+  }
+  .admin-table td[data-label="Munkatárs"]::before,
+  .admin-table td[data-label="Műveletek"]::before {
+    content: none;
+  }
+  .admin-table td[data-label="Munkatárs"] {
+    text-align: left;
+  }
+  .admin-table td[data-label="Műveletek"] .table-actions {
+    width: 100%;
+  }
+  .admin-table td[data-label="Műveletek"] .btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .alias-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .alias-row > span {
+    display: none;
+  }
+  .alias-row > .select {
+    grid-column: 1;
+  }
+  .alias-row > .btn {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}
+
+.admin-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.admin-link:hover {
+  border-color: var(--gold-400);
+  box-shadow: var(--shadow-md);
+}
+.admin-link .grow {
+  display: grid;
+  gap: 2px;
+}
+.change-table {
+  font-size: 13.5px;
+}
+.change-table td,
+.change-table th {
+  padding: 6px 10px;
+}
+
+/* Munkatársak áttekintése: mobilon kártyák */
+@media (max-width: 760px) {
+  .table-wrap .table.team-table {
+    min-width: 0;
+  }
+  .team-table thead {
+    display: none;
+  }
+  .team-table,
+  .team-table tbody,
+  .team-table tr,
+  .team-table td {
+    display: block;
+    width: 100%;
+  }
+  .team-table tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .team-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 0;
+    border: 0;
+  }
+  .team-table td::before {
+    content: attr(data-label);
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+  .team-table td[data-label="Munkatárs"]::before,
+  .team-table td[data-label="Megnyitás"]::before {
+    content: none;
+  }
+  .team-table td[data-label="Megnyitás"] .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.raw-diff {
+  margin-top: 8px;
+}
+.raw-diff summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: 13px;
+}

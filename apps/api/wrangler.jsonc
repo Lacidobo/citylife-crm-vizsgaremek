@@ -1,0 +1,80 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "citylifecrm2-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // A web build az apps/api/public mappába készül; az API és az egészség-végpont a Workeré,
+  // minden más kérést a statikus eszközök szolgálnak ki (SPA-visszaeséssel).
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/", "/api/*", "/healthz", "/auth/*"]
+  },
+  "triggers": { "crons": ["* * * * *", "0 6,7 * * *"] },
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "pelda-csapat.cloudflareaccess.com",
+    "ACCESS_AUDIENCE": "<ACCESS_AUD>",
+    "CRM_AUDIT_CONFIG": "{\"enabled\":true,\"usage\":true,\"logins\":true,\"actions\":true,\"idleSeconds\":180}",
+    "CRM_FEATURE_FLAGS": "{\"viewing_sms_reminders\":{\"enabled\":true,\"userIds\":[\"szilagyi-laszlo\"]},\"fresh_meat\":{\"enabled\":true,\"userIds\":[\"szilagyi-laszlo\"],\"notifications\":\"preview\"},\"business_advertiser_search\":{\"enabled\":true,\"userIds\":[\"szilagyi-laszlo\"]}}",
+    "CRM_PUSH_ENABLED": "true",
+    // E-mail alias → felhasználó-azonosító (pl. egy ember több e-mail-címe). A crm_users.email mindig érvényes.
+    "CRM_EMAIL_ALIASES": "{\"szilagyi.laszlo@example.com\":\"szilagyi-laszlo\",\"szilagyi.laszlo@city-life.hu\":\"szilagyi-laszlo\",\"szilagyi.tunde@city-life.hu\":\"szilagyi-tunde\",\"varga.anna@city-life.hu\":\"szilagyi-varga-anna\",\"feher.aniko@city-life.hu\":\"feher-aniko\",\"molnar.aniko@city-life.hu\":\"molnar-aniko\",\"szilagyi.laszlo.jr@example.com\":\"szilagyi-laszlo-jr\"}",
+    // Csak helyi fejlesztéshez: "synthetic" engedi a __crm_synthetic_user sütit localhoston.
+    "CRM_AUTH_MODE": "access",
+    // A reggeli feladatlista kiküldése (a régi rendszerben ki volt kapcsolva): "true"-ra állítva él.
+    "CRM_MORNING_DIGEST": "false",
+    // Az audit-riportokat és a "boss-only" értesítéseket kezelő felhasználó azonosítója (crm_users.id).
+    "CRM_BOSS_ID": "szilagyi-laszlo"
+  },
+  "r2_buckets": [
+    { "binding": "DOCUMENTS", "bucket_name": "citylifecrm2-documents" },
+    { "binding": "FRESH_MEAT_PHOTOS", "bucket_name": "citylifecrm2-fresh-meat" }
+  ],
+  // Az env-ek külön erőforrásokat használnak; az azonosítókat a létrehozás után kell beírni.
+  // Az élő (régi) rendszer erőforrásaihoz ez a projekt sosem csatlakozik.
+  "env": {
+    "staging": {
+      "name": "citylifecrm2-api-staging",
+      // A staging szándékosan nem kap publikus workers.dev URL-t (nincs hozzá Access app).
+      "workers_dev": false,
+      // A Wrangler nem örökíti a gyökér `vars`-ot a környezetekbe, ezért itt külön meg kell adni.
+      "vars": {
+        "ACCESS_TEAM_DOMAIN": "pelda-csapat.cloudflareaccess.com",
+        "ACCESS_AUDIENCE": "<ACCESS_AUD>",
+        "CRM_AUDIT_CONFIG": "{\"enabled\":true,\"usage\":true,\"logins\":true,\"actions\":true,\"idleSeconds\":180}",
+        "CRM_FEATURE_FLAGS": "{\"viewing_sms_reminders\":{\"enabled\":true,\"userIds\":[\"szilagyi-laszlo\"]},\"fresh_meat\":{\"enabled\":true,\"userIds\":[\"szilagyi-laszlo\"],\"notifications\":\"preview\"},\"business_advertiser_search\":{\"enabled\":true,\"userIds\":[\"szilagyi-laszlo\"]}}",
+        "CRM_PUSH_ENABLED": "true",
+        "CRM_EMAIL_ALIASES": "{\"szilagyi.laszlo@example.com\":\"szilagyi-laszlo\",\"szilagyi.laszlo@city-life.hu\":\"szilagyi-laszlo\",\"szilagyi.tunde@city-life.hu\":\"szilagyi-tunde\",\"varga.anna@city-life.hu\":\"szilagyi-varga-anna\",\"feher.aniko@city-life.hu\":\"feher-aniko\",\"molnar.aniko@city-life.hu\":\"molnar-aniko\",\"szilagyi.laszlo.jr@example.com\":\"szilagyi-laszlo-jr\"}",
+        "CRM_AUTH_MODE": "access",
+        "CRM_MORNING_DIGEST": "false",
+        "CRM_BOSS_ID": "szilagyi-laszlo"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "citylifecrm2-staging",
+          "database_id": "00000000-0000-0000-0000-000000000002",
+          "migrations_dir": "../../packages/db/migrations"
+        }
+      ],
+      // A staging külön bucketeket használ, hogy véletlenül se írjon az éles objektumokba.
+      "r2_buckets": [
+        { "binding": "DOCUMENTS", "bucket_name": "citylifecrm2-documents-staging" },
+        { "binding": "FRESH_MEAT_PHOTOS", "bucket_name": "citylifecrm2-fresh-meat-staging" }
+      ]
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "citylifecrm2",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "../../packages/db/migrations"
+    }
+  ]
+}

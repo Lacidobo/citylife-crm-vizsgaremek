@@ -1,0 +1,411 @@
+.notification-popup.dialog,
+.notification-popup.dialog[open] {
+  --notification-safe-top: env(safe-area-inset-top, 0px);
+  --notification-safe-bottom: env(safe-area-inset-bottom, 0px);
+  position: fixed;
+  top: calc(var(--notification-viewport-top, 0px) + var(--notification-safe-top) + 12px);
+  bottom: calc(
+    100% -
+    var(--notification-viewport-top, 0px) -
+    var(--notification-viewport, 100dvh) +
+    var(--notification-safe-bottom) +
+    12px
+  );
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  margin: auto;
+  width: min(560px, calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-width: 560px;
+  height: fit-content;
+  max-height: min(
+    720px,
+    calc(
+      var(--notification-viewport, 100dvh) -
+      var(--notification-safe-top) -
+      var(--notification-safe-bottom) -
+      24px
+    )
+  );
+  border: 1px solid #dce0e7;
+  border-radius: 28px;
+  background: #fff;
+  color: #0d1021;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 50px rgb(15 23 42 / 22%);
+}
+.notification-popup.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.notification-popup::backdrop {
+  background: rgb(21 29 47 / 45%);
+  backdrop-filter: blur(1px);
+}
+.notification-popup .dialog-head {
+  position: relative;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px 24px 0;
+  border: 0;
+  background: #fff;
+}
+.notification-logo {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+.notification-popup .dialog-head > button {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #eeeeef;
+  color: #080b13;
+}
+.notification-popup .dialog-head > button svg {
+  width: 26px;
+  height: 26px;
+}
+.notification-popup .dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 24px 0;
+  flex: 0 1 auto;
+}
+.notification-announcement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 0;
+  margin-bottom: 18px;
+}
+.notification-announcement > div {
+  min-width: 0;
+}
+.notification-announcement h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  color: #0d1021;
+}
+.notification-announcement p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #434b5f;
+}
+.notification-announcement-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #fde2e5;
+  color: #da080d;
+}
+.notification-announcement-icon > svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.8;
+}
+.notification-announcement-icon > i {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 8px;
+  right: 8px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #df0005;
+}
+.notification-popup-list {
+  display: grid;
+}
+.notification-popup-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 78px;
+  text-align: left;
+  padding: 12px;
+  background: #fff;
+  border: 1.5px solid #dce0e7;
+  border-radius: 16px;
+  color: inherit;
+  cursor: pointer;
+}
+.notification-popup-item + .notification-popup-item {
+  margin-top: -1px;
+}
+.notification-popup-item:focus-visible {
+  outline: 2px solid #a3732d;
+  outline-offset: -3px;
+}
+.notification-event-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+}
+.notification-event-icon > svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+}
+.notification-event-icon.invitation,
+.notification-event-icon.calendar {
+  color: #0874d1;
+  background: #e2f0fd;
+}
+.notification-event-icon.task {
+  color: #d58b11;
+  background: #fcf3e4;
+}
+.notification-event-icon.office {
+  color: #087a45;
+  background: #e3f3eb;
+}
+.notification-event-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notification-event-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.notification-event-heading > b {
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+.notification-event-status {
+  flex-shrink: 0;
+  max-width: 50%;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 700;
+  text-align: center;
+}
+.notification-event-status.invitation {
+  color: #cb080c;
+  background: #fde4e6;
+}
+.notification-event-status.task {
+  color: #98600d;
+  background: #fbefd9;
+}
+.notification-event-status.office {
+  color: #067140;
+  background: #e3f2eb;
+}
+.notification-event-status.calendar {
+  color: #1462a2;
+  background: #e2f0fd;
+}
+.notification-event-time {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.notification-event-description {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.notification-event-description > svg {
+  flex-shrink: 0;
+  align-self: center;
+}
+.notification-popup-item > svg {
+  width: 20px;
+  height: 20px;
+}
+.notification-popup .dialog-foot {
+  flex-shrink: 0;
+  padding: 20px 24px 24px;
+  border: 0;
+  background: #fff;
+}
+.notification-popup-actions {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.notification-popup-actions .btn {
+  white-space: normal;
+  min-height: 48px;
+  border-radius: 16px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.notification-popup-actions .btn-primary {
+  background: #ad762b;
+  border-color: #ad762b;
+  color: #fff;
+  font-weight: 700;
+}
+.notification-popup-actions .btn-primary:hover {
+  background: #966321;
+}
+.notification-popup-actions .btn-ghost {
+  background: #fff;
+  border: 1.5px solid #aeb4c1;
+  color: #0d1021;
+  font-weight: 500;
+}
+.notification-status {
+  color: #6c7077;
+  font-size: 12px;
+}
+.notification-list-row {
+  border-bottom: 1px solid #e4e5e7;
+}
+.notification-list-row > .notification {
+  width: 100%;
+}
+.notification-list-row > .btn {
+  margin: 0 16px 12px;
+}
+@media (max-width: 600px) {
+  .notification-popup.dialog,
+  .notification-popup.dialog[open] {
+    border-radius: 24px;
+  }
+  .notification-popup .dialog-head {
+    padding: 8px 16px 0;
+  }
+  .notification-logo {
+    width: 84px;
+    height: 84px;
+  }
+  .notification-popup .dialog-head > button {
+    top: 10px;
+    right: 10px;
+  }
+  .notification-popup .dialog-body {
+    padding: 8px 16px 0;
+  }
+  .notification-announcement {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .notification-announcement-icon {
+    flex-basis: 44px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .notification-announcement-icon > svg {
+    width: 27px;
+    height: 27px;
+  }
+  .notification-announcement-icon > i {
+    width: 14px;
+    height: 14px;
+    top: 3px;
+    right: 3px;
+  }
+  .notification-announcement h2 {
+    font-size: 21px;
+    letter-spacing: -0.4px;
+    margin-bottom: 5px;
+  }
+  .notification-announcement p {
+    font-size: 13px;
+  }
+  .notification-popup-item {
+    grid-template-columns: 36px minmax(0, 1fr) 16px;
+    gap: 8px;
+    min-height: 72px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .notification-event-icon {
+    width: 36px;
+    height: 42px;
+    border-radius: 11px;
+  }
+  .notification-event-icon > svg {
+    width: 23px;
+    height: 23px;
+  }
+  .notification-event-heading {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .notification-event-heading > b {
+    font-size: 16px;
+  }
+  .notification-event-status {
+    font-size: 10px;
+    max-width: 100%;
+  }
+  .notification-event-description {
+    font-size: 12px;
+  }
+  .notification-popup .dialog-foot {
+    padding: 14px 16px 16px;
+  }
+  .notification-popup-actions .btn {
+    font-size: 15px;
+  }
+}
+@media (max-height: 520px) {
+  .notification-logo {
+    width: 56px;
+    height: 56px;
+  }
+  .notification-popup .dialog-foot {
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+  .notification-popup-actions {
+    gap: 6px;
+  }
+  .notification-popup-actions .btn {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+}
+/* Keep the bell panel inside the viewport, including the previous -46px mobile offset. */
+.notification-wrap .popover {
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+.notification-wrap .popover-head {
+  flex: none;
+  flex-wrap: wrap;
+}
+.notification-wrap .popover-body {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.notification-wrap .popover-foot {
+  flex: none;
+}
+.notification-wrap .notification-text {
+  overflow-wrap: anywhere;
+}

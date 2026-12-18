@@ -1,0 +1,46 @@
+/* City Life CRM – design tokenek. Az arculat (arany + sötét tengerészkék + meleg krém) megmarad,
+   a felület kicsit levegősebb, nagyobb olvashatósággal és következetes térközökkel. */
+:root {
+  --navy-950: #121b22;
+  --navy-900: #16212a;
+  --navy-800: #1f2d38;
+  --navy-700: #2b3b48;
+  --ink: #1d2a34;
+  --ink-soft: #46555f;
+  --ink-muted: #6b7983;
+  --line: #e2e8ec;
+  --line-strong: #cfd8de;
+  --surface: #ffffff;
+  --canvas: #f5f7f8;
+  --canvas-warm: #f8f6f1;
+
+  --gold-50: #fbf5e9;
+  --gold-100: #f5e6c6;
+  --gold-400: #cfa45c;
+  --gold-500: #b98d48;
+  --gold-600: #a67a37;
+  --gold-700: #875f26;
+
+  --ok-50: #eaf5ef;
+  --ok-600: #2f7a57;
+  --warn-50: #fdf1e3;
+  --warn-600: #b46a1c;
+  --danger-50: #fbecea;
+  --danger-600: #b4443a;
+  --info-50: #e9f0f8;
+  --info-600: #3a6ba3;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgb(18 27 34 / 6%), 0 1px 1px rgb(18 27 34 / 4%);
+  --shadow-md: 0 6px 20px rgb(18 27 34 / 8%), 0 2px 6px rgb(18 27 34 / 5%);
+  --shadow-lg: 0 18px 50px rgb(18 27 34 / 22%);
+  --ring: 0 0 0 3px rgb(185 141 72 / 30%);
+
+  --font:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --sidebar-width: 272px;
+  --topbar-height: 64px;
+}

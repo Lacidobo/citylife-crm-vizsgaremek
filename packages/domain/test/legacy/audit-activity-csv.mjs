@@ -1,0 +1,2 @@
+import {csvCell,hhmm} from './audit-domain.mjs';
+export function activityCsv(result){const fmt=ms=>ms?new Intl.DateTimeFormat('hu-HU',{timeZone:'Europe/Budapest',dateStyle:'short',timeStyle:'medium'}).format(new Date(ms)):'';const rows=[['Kolléga','Időszak','Első aktivitás','Utolsó aktivitás','Aktív idő','Igazolt megnyitott idő','Munkamenetek','Eszközök'],...result.rows.map(r=>[r.name,r.period,fmt(r.firstActivity),fmt(r.lastActivity),hhmm(r.activeSeconds),hhmm(r.openSeconds),r.sessions,r.devices])];return '\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');}

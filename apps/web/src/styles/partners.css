@@ -1,0 +1,62 @@
+.partner-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.partner-work-row {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.partner-work-row > .grow {
+  min-width: 180px;
+}
+.cal-chip.cal-partner,
+.cal-event.cal-partner {
+  background: #f0eafa;
+  color: #573881;
+  box-shadow: inset 3px 0 0 #8060a7;
+}
+.cal-event.cal-partner b {
+  color: #573881;
+}
+.cal-agenda-item.cal-partner::before {
+  background: #8060a7;
+}
+.cal-event.cal-partner:hover,
+.cal-event.cal-partner:focus-visible {
+  box-shadow:
+    inset 3px 0 0 #573881,
+    var(--shadow-md);
+}
+@media (max-width: 620px) {
+  .partner-work-row > .row-wrap {
+    width: 100%;
+  }
+}
+
+.cal-chip.cal-task:not(.cal-partner) {
+  background: var(--info-50);
+  color: var(--info-600);
+}
+
+.cal-key-partner::before {
+  background: #8060a7;
+}
+
+.cal-event.cal-task-time:not(.cal-partner),
+.cal-chip.cal-timed_task:not(.cal-partner) {
+  background: var(--info-50);
+  color: var(--info-600);
+  box-shadow: inset 3px 0 0 var(--info-600);
+}
+.cal-agenda-item.cal-timed_task:not(.cal-partner)::before {
+  background: var(--info-600);
+}
+
+.cal-event.cal-task-time:not(.cal-partner) b {
+  color: var(--info-600);
+}

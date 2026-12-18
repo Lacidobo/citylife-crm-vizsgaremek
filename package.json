@@ -1,0 +1,22 @@
+{
+  "name": "citylife-crm-vizsgaremek",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check . --max-diagnostics=100",
+    "format": "biome format --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "db:migrate": "pnpm --filter @crm/api exec wrangler d1 migrations apply citylifecrm2 --local",
+    "db:seed": "pnpm --filter @crm/api exec wrangler d1 execute citylifecrm2 --local --file=../../packages/db/seed/demo.sql",
+    "dev": "pnpm --filter @crm/web build && pnpm --filter @crm/api dev --var CRM_AUTH_MODE:synthetic"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.3",
+    "typescript": "5.9.3"
+  }
+}

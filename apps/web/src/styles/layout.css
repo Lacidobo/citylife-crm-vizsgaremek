@@ -1,0 +1,267 @@
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 14px;
+  background: var(--navy-900);
+  color: #d7dfe5;
+  overflow-y: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 8px;
+  text-decoration: none;
+  color: inherit;
+}
+.brand-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 3px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+}
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.brand b {
+  display: block;
+  letter-spacing: 0.2em;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+.brand small {
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #caa76d;
+}
+.team-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--navy-800);
+  font-size: 13.5px;
+}
+.team-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3fb982;
+}
+.nav {
+  display: grid;
+  gap: 4px;
+}
+.nav-group > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 0;
+  background: transparent;
+  color: #e7edf1;
+  font-weight: 650;
+  border-radius: 10px;
+}
+.nav-group > button:hover {
+  background: var(--navy-800);
+}
+.nav-group .chev {
+  margin-left: auto;
+  transition: transform 0.15s;
+  opacity: 0.7;
+}
+.nav-items {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 6px 12px;
+  padding-left: 8px;
+  border-left: 1px solid var(--navy-700);
+}
+.nav-group[data-open="false"] .chev {
+  transform: rotate(-90deg);
+}
+.nav-group[data-open="false"] .nav-items {
+  display: none;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: #b9c6cf;
+  text-decoration: none;
+  font-size: 14px;
+}
+.nav-link:hover {
+  background: var(--navy-800);
+  color: #fff;
+}
+.nav-link[aria-current="page"] {
+  background: rgb(185 141 72 / 16%);
+  color: #fff;
+  box-shadow: inset 2px 0 0 var(--gold-500);
+}
+.nav-link .count {
+  margin-left: auto;
+  min-width: 22px;
+  text-align: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--navy-700);
+  font-size: 12px;
+  color: #dbe4ea;
+}
+.me {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 6px 0;
+  border-top: 1px solid var(--navy-700);
+}
+.me .avatar {
+  background: var(--gold-500);
+  color: #fff;
+}
+.me small {
+  display: block;
+  color: #93a4b0;
+}
+.main {
+  min-width: 0;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  /* Főképernyőről indítva (black-translucent + viewport-fit=cover) a tartalom a
+     státuszsor/Dynamic Island alá kerül: a sáv a safe-area-val nő, a gombok alá csúsznak. */
+  box-sizing: content-box;
+  height: var(--topbar-height);
+  padding: env(safe-area-inset-top) max(28px, env(safe-area-inset-right)) 0
+    max(28px, env(safe-area-inset-left));
+  background: rgb(245 247 248 / 88%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.crumbs {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.crumbs b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.search {
+  position: relative;
+  width: min(340px, 40vw);
+}
+.search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--ink-muted);
+}
+.search .input {
+  padding-left: 38px;
+}
+.page {
+  padding: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.page-head p {
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+/* A .topbar előtag kell: a később betöltött ui.css `.btn { display: inline-flex }` szabálya különben felülírná. */
+.topbar .menu-button {
+  display: none;
+}
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(86vw, 320px);
+    z-index: 60;
+    translate: -105% 0;
+    transition: translate 0.2s;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+  }
+  .sidebar[data-open="true"] {
+    translate: 0 0;
+    box-shadow: var(--shadow-lg);
+  }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgb(18 27 34 / 45%);
+  }
+  .topbar .menu-button {
+    display: inline-flex;
+  }
+  .topbar {
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-left: max(14px, env(safe-area-inset-left));
+  }
+  .page {
+    padding: 18px 14px 40px;
+  }
+  .crumbs .hide-sm {
+    display: none;
+  }
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nav-external {
+  margin-left: auto;
+  opacity: 0.6;
+}

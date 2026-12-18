@@ -1,0 +1,247 @@
+.cal-swipe {
+  touch-action: pan-y pinch-zoom;
+}
+.office-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 24px;
+  align-items: start;
+}
+.office-layout > * {
+  min-width: 0;
+}
+.office-new h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 20px;
+}
+.office-new .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.office-form > .segmented {
+  display: flex;
+}
+.office-form > .segmented button {
+  flex: 1;
+  padding: 8px 6px;
+  font-size: 12px;
+}
+.office-form .row-wrap > .btn-primary {
+  flex: 1;
+}
+.office-rooms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.office-room {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  text-align: left;
+  font-size: 13px;
+}
+.office-room.selected {
+  background: var(--gold-50);
+  border-color: var(--gold-400);
+}
+.office-room small {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+.office-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 6px;
+  flex: none;
+  background: var(--info-600);
+}
+.office-dot.office-meeting {
+  background: var(--ok-600);
+}
+.office-guests {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.office-guests .check {
+  font-size: 13px;
+}
+.office-contact {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.office-form summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.office-contact .stack {
+  margin-top: 14px;
+}
+.office-info {
+  padding: 12px;
+  background: var(--canvas-warm);
+  border: 1px solid var(--gold-100);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.office-info p {
+  margin: 6px 0;
+}
+.office-list summary {
+  padding: 18px 22px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.office-list summary .chip {
+  margin-left: 8px;
+}
+.office-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  color: var(--ink);
+}
+.office-list-item:hover {
+  background: var(--canvas-warm);
+}
+.office-list-item .office-dot {
+  margin-top: 5px;
+}
+.office-list-item b {
+  font-size: 13px;
+}
+.office-list-item small {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.office-responses {
+  display: grid;
+  gap: 8px;
+}
+.office-responses > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+.office-proposal {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.cal-key-office-sofa::before,
+.cal-agenda-item.cal-office::before {
+  background: var(--info-600);
+}
+.cal-key-office-meeting::before,
+.cal-agenda-item.office-meeting::before {
+  background: var(--ok-600);
+}
+.cal-chip.cal-office,
+.cal-event.office-sofa {
+  background: var(--info-50);
+  color: var(--info-600);
+  box-shadow:
+    inset 3px 0 0 var(--info-600),
+    0 0 0 1px #fff;
+}
+.cal-chip.office-meeting,
+.cal-event.office-meeting {
+  background: var(--ok-50);
+  color: var(--ok-600);
+  box-shadow:
+    inset 3px 0 0 var(--ok-600),
+    0 0 0 1px #fff;
+}
+.cal-event.office-sofa b {
+  color: var(--info-600);
+}
+.cal-event.office-meeting b {
+  color: var(--ok-600);
+}
+.cal-event.office-pending {
+  outline: 1px dashed var(--ok-600);
+  outline-offset: -1px;
+}
+.cal-event.office-sofa span,
+.cal-event.office-meeting span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1200px) {
+  .office-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .office-new {
+    max-width: 700px;
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .office-layout {
+    gap: 18px;
+  }
+  .office-new {
+    padding: 16px;
+  }
+  .office-responses .chip {
+    font-size: 11px;
+  }
+}
+
+/* Konyhás foglalás: önálló lila megjelenés, a helyszínszínektől függetlenül. */
+.office-kitchen-check,
+.office-kitchen-fields {
+  border: 1px solid #b49ad9;
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.office-kitchen-fields {
+  gap: 10px;
+}
+.cal-key-office-kitchen::before,
+.cal-agenda-item.office-kitchen::before {
+  background: #7944ad;
+}
+.cal-chip.office-kitchen,
+.cal-event.office-kitchen,
+.cal-agenda-item.office-kitchen {
+  background: #f1e9fb;
+  color: #54267c;
+  box-shadow:
+    inset 3px 0 0 #7944ad,
+    0 0 0 1px #fff;
+}
+.cal-event.office-kitchen b {
+  color: #54267c;
+}
+.office-kitchen-label,
+.office-kitchen-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #54267c;
+}
+.cal-event .office-kitchen-label {
+  display: inline-block;
+}

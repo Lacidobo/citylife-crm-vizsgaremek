@@ -1,0 +1,25 @@
+{
+  "name": "@crm/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy:staging": "wrangler deploy --env staging",
+    "typecheck": "wrangler types && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crm/db": "workspace:*",
+    "@crm/domain": "workspace:*",
+    "@crm/shared": "workspace:*",
+    "hono": "4.13.14",
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.4.9",
+    "@cloudflare/workers-types": "5.20261027.1",
+    "vitest": "4.1.0",
+    "wrangler": "4.154.0"
+  }
+}

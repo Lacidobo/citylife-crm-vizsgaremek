@@ -1,0 +1,7 @@
+# Helyi fejlesztéshez; valódi értékek csak wrangler secret-ként.
+FIRECRAWL_API_KEY=
+OPENAI_API_KEY=
+GOOGLE_SERVICE_ACCOUNT_JSON=
+VAPID_SERVER_PUBLIC_KEY=
+VAPID_SERVER_PRIVATE_KEY=
+VAPID_SUBJECT=

@@ -1,0 +1,43 @@
+name: CI
+on:
+  pull_request:
+    paths-ignore: ["**/*.md", "docs/**"]
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "docs/**"]
+
+# Egy PR új push-a leállítja a még futó régi futást (main-en nem).
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm --filter @crm/api exec wrangler types
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Web build (Worker assets)
+        run: pnpm --filter @crm/web build
+      - name: Baseline migráció üres adatbázison
+        run: sqlite3 ":memory:" < packages/db/migrations/0000_baseline.sql
+      - name: Partner migráció meglévő adatokkal
+        run: python3 packages/db/test/partners_migration.py
+      - name: Ügyfélmegosztás migráció meglévő ügyféllel
+        run: python3 packages/db/test/customer_sharing_migration.py
+      - name: Karton naptáresemény migráció meglévő adatokkal
+        run: python3 packages/db/test/customer_calendar_migration.py
+      - name: Konyhás irodafoglalás migráció meglévő foglalással
+        run: python3 packages/db/test/office_kitchen_migration.py
+      - name: Projektoszlopok migrációja meglévő foglalással
+        run: python3 packages/db/test/project_columns_migration.py
