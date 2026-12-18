@@ -1,0 +1,30 @@
+name: 🐞 Hibajelentés
+description: Valami nem úgy működik, ahogy kellene
+labels: ["bug"]
+body:
+  - type: textarea
+    id: leiras
+    attributes:
+      label: Mi történt?
+      description: Írd le röviden a hibát.
+    validations:
+      required: true
+  - type: textarea
+    id: lepesek
+    attributes:
+      label: Reprodukálás lépései
+      placeholder: |
+        1. Lépj be Kiss Annaként
+        2. Nyisd meg az Ügyfelek oldalt
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: elvart
+    attributes:
+      label: Mit vártál?
+  - type: input
+    id: kornyezet
+    attributes:
+      label: Böngésző / eszköz
+      placeholder: pl. Chrome 131, iPhone 15

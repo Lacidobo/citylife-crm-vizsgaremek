@@ -12,6 +12,8 @@ ajánlatokat és a megtekintési nyilatkozatokat. A rendszer emlékeztet a hatá
 
 ## 2. Rendszerkövetelmények
 
+![Mobil nézet](images/mobil.png)
+
 - Asztali gépen bármely friss böngésző (Chrome, Edge, Firefox, Safari).
 - Telefonon a felület mobilra optimalizált, és a kezdőképernyőre telepíthető (PWA).
 - Az aláíráshoz érintőképernyő vagy egér szükséges.
@@ -29,6 +31,8 @@ használhatók.
 | Vezető (mindent láthat)  | A teljes ügyfélkört látja, felelőst cserélhet, aktivitási kimutatásokat lát. |
 
 ## 4. A felület felépítése
+
+![Irányítópult](images/dashboard.png)
 
 A bal oldali (mobilon alsó) menü főbb pontjai:
 
@@ -58,6 +62,8 @@ A bal oldali (mobilon alsó) menü főbb pontjai:
 
 ### 5.2 Az ügyfél kartonja
 
+![Ügyfélkarton](images/ugyfel-karton.png)
+
 - **Állapot:** _Nyitott → Megtekintés → Utánkövetés → Lezárt._ Lezáráskor okot kell választani
   (pl. „Tőlünk vásárolt”, „Mástól vásárolt”).
 - **Következő teendő:** dátum (és időpont) a megjegyzéssel. A lejárt teendők pirossal jelennek meg a
@@ -85,6 +91,8 @@ A bal oldali (mobilon alsó) menü főbb pontjai:
    adatai közben változtak, a rendszer új előnézetet és új aláírást kér.
 
 ### 5.5 Feladatok és naptár
+
+![Naptár](images/naptar.png)
 
 - A feladat lehet saját vagy egy kollégához rendelt, határidővel és opcionálisan időponttal.
 - A naptárban egy kattintással új tétel vehető fel. Bármelyik esemény hozzáadható a Google- vagy

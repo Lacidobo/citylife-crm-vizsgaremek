@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Biztonsági hiba
+    url: https://github.com/Lacidobo/citylife-crm-vizsgaremek/security/advisories/new
+    about: Biztonsági hibát privátban jelezz, ne nyilvános issue-ban.

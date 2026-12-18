@@ -1,0 +1,18 @@
+name: ✨ Funkciókérés
+description: Új ötlet vagy fejlesztési javaslat
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Milyen problémát oldana meg?
+    validations:
+      required: true
+  - type: textarea
+    id: megoldas
+    attributes:
+      label: Javasolt megoldás
+  - type: textarea
+    id: alternativak
+    attributes:
+      label: Megfontolt alternatívák
