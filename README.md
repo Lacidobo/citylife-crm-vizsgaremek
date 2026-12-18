@@ -227,27 +227,29 @@ pnpm --filter @crm/web dev     # 2. terminál: Vite a 5173-as porton, /api → 8
 ## 🏗️ Architektúra
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["👤 Böngésző / mobil<br/>React SPA · PWA"]
     A["🔐 Cloudflare Access<br/>Google-belépés, JWT"]
     subgraph W["☁️ Cloudflare Worker"]
         direction TB
-        R["Hono útvonalak<br/>/api/*"]
         M["Middleware<br/>auth · CSRF · audit"]
+        R["Hono útvonalak<br/>/api/*"]
+        C["⏰ Cron<br/>emlékeztetők, összesítő"]
         S["Szolgáltatásréteg"]
         D["@crm/domain<br/>tiszta üzleti logika"]
-        C["⏰ Cron<br/>emlékeztetők, összesítő"]
+        M --> R --> S
+        C --> S
+        S --> D
     end
-    DB[("🗄️ D1<br/>SQLite")]
-    R2[("📦 R2<br/>PDF, fotók")]
+    DB[("🗄️ D1 · SQLite")]
+    R2[("📦 R2 · PDF, fotók")]
     P["🔔 Web Push"]
 
-    U -->|HTTPS| A --> M --> R --> S
-    S --> D
+    U -->|HTTPS| A --> M
     S --> DB
     S --> R2
-    C --> S
-    S --> P --> U
+    S --> P
+    P -.->|értesítés| U
 ```
 
 **Kérés útja egy állapotváltásnál:**
